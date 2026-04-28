@@ -1,0 +1,200 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8"/>
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>GameZone — About &amp; Docs</title>
+  <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/css/bootstrap.min.css" rel="stylesheet"/>
+  <link href="https://fonts.googleapis.com/css2?family=Press+Start+2P&family=Oxanium:wght@300;500;700&display=swap" rel="stylesheet"/>
+  <link rel="stylesheet" href="style.css"/>
+  <style>
+    /* Marks Table */
+    .marks-table { width:100%; border-collapse:collapse; }
+    .marks-table th { background:rgba(57,255,20,0.1); color:var(--neon); font-size:0.8rem; padding:12px 16px; border:1px solid var(--border); }
+    .marks-table td { padding:11px 16px; border:1px solid rgba(255,255,255,0.06); font-size:0.87rem; color:var(--text); }
+    .marks-table tr:hover td { background:rgba(57,255,20,0.04); }
+    .marks-table tfoot td { background:rgba(0,212,255,0.1); color:var(--neon2); font-weight:700; }
+
+    /* Tech bars */
+    .tech-bar { margin-bottom:1.4rem; }
+    .tech-bar .label { display:flex; justify-content:space-between; font-size:0.82rem; color:var(--muted); margin-bottom:5px; }
+    .tech-bar .label span:last-child { color:var(--neon); font-family:var(--font-px); font-size:0.65rem; }
+    .bar-track { background:rgba(255,255,255,0.06); border-radius:20px; height:9px; overflow:hidden; }
+    .bar-fill { height:100%; border-radius:20px; background:linear-gradient(90deg,var(--neon),var(--neon2)); box-shadow:0 0 8px rgba(57,255,20,0.5); width:0; transition:width 1.4s ease; }
+
+    /* Project structure tree */
+    .tree { font-family:monospace; font-size:0.84rem; color:var(--text); line-height:2; background:rgba(255,255,255,0.03); border:1px solid var(--border); border-radius:var(--radius); padding:1.5rem; }
+    .tree .folder { color:var(--neon2); }
+    .tree .file   { color:var(--text); }
+    .tree .file.html { color:var(--neon); }
+    .tree .file.css  { color:#ff79c6; }
+    .tree .file.js   { color:#f1fa8c; }
+    .tree .comment   { color:var(--muted); }
+
+    /* About card */
+    .about-card { background:var(--card-bg); border:1px solid var(--border); border-radius:var(--radius); padding:2rem; }
+    .about-card h5 { color:var(--neon2); font-weight:700; margin-bottom:0.6rem; }
+    .about-card p  { color:var(--muted); font-size:0.87rem; }
+  </style>
+</head>
+<body>
+
+<!-- NAVBAR -->
+<nav class="navbar navbar-expand-lg navbar-dark fixed-top px-4" id="mainNav">
+  <a class="navbar-brand logo-text" href="index.html">🕹 GameZone</a>
+  <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#nav">
+    <span class="navbar-toggler-icon"></span>
+  </button>
+  <div class="collapse navbar-collapse justify-content-end" id="nav">
+    <ul class="navbar-nav gap-3">
+      <li class="nav-item"><a class="nav-link" href="index.html">Home</a></li>
+      <li class="nav-item"><a class="nav-link" href="games.html">Games</a></li>
+      <li class="nav-item"><a class="nav-link" href="features.html">Features</a></li>
+      <li class="nav-item"><a class="nav-link" href="leaderboard.html">Scores</a></li>
+      <li class="nav-item"><a class="nav-link active" href="about.html">About</a></li>
+      <li class="nav-item"><a class="nav-link" href="contact.html">Contact</a></li>
+    </ul>
+  </div>
+</nav>
+
+<!-- PAGE HERO -->
+<div class="page-hero">
+  <h1>About &amp; <span class="accent">Documentation</span></h1>
+  <p>Project overview, marks breakdown, tech stack and file structure</p>
+</div>
+
+<!-- MARKS + OVERVIEW -->
+<section class="section-pad">
+  <div class="container">
+    <div class="row g-5 align-items-start">
+
+      <!-- Marks Table -->
+      <div class="col-md-6" data-aos>
+        <h2 class="section-title mb-4">Marks <span class="accent">Breakdown</span></h2>
+        <div style="background:var(--card-bg);border:1px solid var(--border);border-radius:var(--radius);overflow:hidden;">
+          <table class="marks-table">
+            <thead><tr><th>Module / Criterion</th><th style="text-align:right;">Marks</th></tr></thead>
+            <tbody>
+              <tr><td>HTML5 Implementation</td><td style="text-align:right;">8</td></tr>
+              <tr><td>Website Design</td><td style="text-align:right;">5</td></tr>
+              <tr><td>CSS3 &amp; Responsive Design</td><td style="text-align:right;">8</td></tr>
+              <tr><td>Bootstrap Usage</td><td style="text-align:right;">8</td></tr>
+              <tr><td>JS Functionality</td><td style="text-align:right;">6</td></tr>
+              <tr><td>Project Structure</td><td style="text-align:right;">5</td></tr>
+              <tr><td>Creativity</td><td style="text-align:right;">3</td></tr>
+              <tr><td>Documentation</td><td style="text-align:right;">2</td></tr>
+              <tr><td>Project Explanation</td><td style="text-align:right;">5</td></tr>
+            </tbody>
+            <tfoot><tr><td><strong>Total</strong></td><td style="text-align:right;"><strong>50</strong></td></tr></tfoot>
+          </table>
+        </div>
+      </div>
+
+      <!-- Tech Stack Bars -->
+      <div class="col-md-6" data-aos>
+        <h2 class="section-title mb-4">Tech <span class="accent">Stack</span></h2>
+        <div id="techBars">
+          <div class="tech-bar"><div class="label"><span>HTML5 Canvas &amp; Semantics</span><span>95%</span></div><div class="bar-track"><div class="bar-fill" data-w="95"></div></div></div>
+          <div class="tech-bar"><div class="label"><span>CSS3 / Animations / Variables</span><span>90%</span></div><div class="bar-track"><div class="bar-fill" data-w="90"></div></div></div>
+          <div class="tech-bar"><div class="label"><span>Bootstrap 5 Grid &amp; Components</span><span>88%</span></div><div class="bar-track"><div class="bar-fill" data-w="88"></div></div></div>
+          <div class="tech-bar"><div class="label"><span>JavaScript ES6 / Game Logic</span><span>85%</span></div><div class="bar-track"><div class="bar-fill" data-w="85"></div></div></div>
+          <div class="tech-bar"><div class="label"><span>Responsive Design</span><span>92%</span></div><div class="bar-track"><div class="bar-fill" data-w="92"></div></div></div>
+          
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- PROJECT STRUCTURE -->
+<section style="background:var(--bg2);padding:60px 0;">
+  <div class="container">
+    <div class="row g-5">
+      <div class="col-md-6" data-aos>
+        <h2 class="section-title mb-4">File <span class="accent">Structure</span></h2>
+        <div class="tree">
+          <span class="folder">📁 gamezone/</span><br/>
+          <span>&nbsp;&nbsp;├─ </span><span class="file html">index.html</span> <span class="comment">← Module 1: Home</span><br/>
+          <span>&nbsp;&nbsp;├─ </span><span class="file html">games.html</span> <span class="comment">← Module 2: Games</span><br/>
+          <span>&nbsp;&nbsp;├─ </span><span class="file html">features.html</span> <span class="comment">← Module 3: Features</span><br/>
+          <span>&nbsp;&nbsp;├─ </span><span class="file html">leaderboard.html</span> <span class="comment">← Module 4: Scores</span><br/>
+          <span>&nbsp;&nbsp;├─ </span><span class="file html">about.html</span> <span class="comment">← Module 5: About/Docs</span><br/>
+          <span>&nbsp;&nbsp;├─ </span><span class="file html">contact.html</span> <span class="comment">← Module 6: Contact</span><br/>
+          <span>&nbsp;&nbsp;├─ </span><span class="file css">shared.css</span> <span class="comment">← Global styles</span><br/>
+          <span>&nbsp;&nbsp;└─ </span><span class="file js">shared.js</span> <span class="comment">← Shared JS utilities</span>
+        </div>
+      </div>
+
+      <div class="col-md-6" data-aos>
+        <h2 class="section-title mb-4">Project <span class="accent">Summary</span></h2>
+        <div class="about-card mb-3">
+          <h5>What is GameZone?</h5>
+          <p>A college mini-project demonstrating front-end web development through three interactive browser games, spread across 6 themed HTML pages.</p>
+        </div>
+        <div class="about-card mb-3">
+          <h5>Games Included</h5>
+          <p><strong style="color:#fff">🔢 Sudoku</strong> — Logic puzzle with auto-validation.<br/>
+             <strong style="color:#fff">🦕 Dino Jump</strong> — Canvas runner with physics.<br/>
+             <strong style="color:#fff">🐦 Bird Flap</strong> — Pipe-dodge reflex game.</p>
+        </div>
+        <div class="about-card">
+          <h5>Key Technical Points</h5>
+          <p>HTML5 Canvas API · CSS3 Custom Properties · Bootstrap 5 Grid · requestAnimationFrame loop · IntersectionObserver AOS · localStorage persistence · Keyboard + Touch input.</p>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- GAME EXPLANATIONS -->
+<section class="section-pad">
+  <div class="container">
+    <h2 class="section-title text-center mb-5">Game <span class="accent">Explanations</span></h2>
+    <div class="row g-4">
+      <div class="col-md-4" data-aos>
+        <div class="gz-card">
+          <h4 style="color:var(--neon);font-family:var(--font-px);font-size:0.72rem;margin-bottom:1rem;">🔢 Sudoku</h4>
+          <p style="font-size:0.84rem;color:var(--muted);">A 9×9 grid is pre-filled with a valid puzzle. JS validates each input against the solution in real time — red highlight for wrong, green for correct. Score = correct cells × 5.</p>
+        </div>
+      </div>
+      <div class="col-md-4" data-aos>
+        <div class="gz-card">
+          <h4 style="color:var(--neon);font-family:var(--font-px);font-size:0.72rem;margin-bottom:1rem;">🦕 Dino Jump</h4>
+          <p style="font-size:0.84rem;color:var(--muted);">Endless runner using Canvas. requestAnimationFrame drives the loop. Gravity + velocity simulate jump physics. AABB collision detection triggers game over. Speed scales with score.</p>
+        </div>
+      </div>
+      <div class="col-md-4" data-aos>
+        <div class="gz-card">
+          <h4 style="color:var(--neon);font-family:var(--font-px);font-size:0.72rem;margin-bottom:1rem;">🐦 Bird Flap</h4>
+          <p style="font-size:0.84rem;color:var(--muted);">Flappy-bird clone. Bird has constant gravity; flap applies negative velocity. Pipes are spawned at random heights with a fixed gap. Passing each pipe increments the score counter.</p>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- FOOTER -->
+<footer class="footer text-center py-4">
+  <p class="logo-text mb-1">🕹 GameZone</p>
+  <p style="color:var(--muted);font-size:0.78rem;">HTML5 · CSS3 · Bootstrap 5 · Vanilla JS | PWA Mini Project </p>
+</footer>
+
+<script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/js/bootstrap.bundle.min.js"></script>
+<script src="shared.js"></script>
+<script>
+  // Animate tech bars when section scrolls into view
+  const barObs = new IntersectionObserver(entries => {
+    entries.forEach(e => {
+      if (e.isIntersecting) {
+        document.querySelectorAll(".bar-fill").forEach(b => {
+          b.style.width = b.dataset.w + "%";
+        });
+        barObs.disconnect();
+      }
+    });
+  }, { threshold: 0.3 });
+  const tb = document.getElementById("techBars");
+  if (tb) barObs.observe(tb);
+</script>
+</body>
+</html>

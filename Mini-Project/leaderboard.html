@@ -1,0 +1,210 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8"/>
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>GameZone — Leaderboard</title>
+  <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/css/bootstrap.min.css" rel="stylesheet"/>
+  <link href="https://fonts.googleapis.com/css2?family=Press+Start+2P&family=Oxanium:wght@300;500;700&display=swap" rel="stylesheet"/>
+  <link rel="stylesheet" href="style.css"/>
+  <style>
+    .lb-box {
+      background:var(--card-bg); border:1px solid var(--border);
+      border-radius:var(--radius); overflow:hidden;
+    }
+    .lb-head {
+      background:rgba(57,255,20,0.1);
+      display:grid; grid-template-columns:50px 1fr 100px 80px;
+      padding:12px 20px; font-family:var(--font-px); font-size:0.58rem;
+      color:var(--neon); letter-spacing:2px; border-bottom:1px solid var(--border);
+    }
+    .lb-row {
+      display:grid; grid-template-columns:50px 1fr 100px 80px;
+      padding:12px 20px; border-bottom:1px solid rgba(255,255,255,0.04);
+      align-items:center; transition:background 0.2s; font-size:0.88rem;
+    }
+    .lb-row:hover { background:rgba(57,255,20,0.04); }
+    .lb-row:last-child { border-bottom:none; }
+    .lb-rank { font-family:var(--font-px); font-size:0.72rem; color:var(--accent); }
+    .lb-player { color:#fff; font-weight:600; }
+    .lb-game { color:var(--neon2); font-size:0.8rem; }
+    .lb-score { font-family:var(--font-px); font-size:0.75rem; color:var(--neon); text-align:right; }
+
+    /* Filter tabs */
+    .filter-tabs { display:flex; gap:8px; flex-wrap:wrap; justify-content:center; margin-bottom:1.5rem; }
+    .ftab {
+      background:transparent; border:1px solid var(--border); color:var(--muted);
+      padding:7px 18px; border-radius:8px; font-size:0.82rem; cursor:pointer;
+      transition:all 0.22s; font-family:var(--font-body);
+    }
+    .ftab:hover, .ftab.active { background:var(--neon); color:var(--bg); border-color:var(--neon); }
+
+    /* Top 3 podium */
+    .podium { display:flex; justify-content:center; align-items:flex-end; gap:16px; margin-bottom:2.5rem; }
+    .pod-block {
+      text-align:center; background:var(--card-bg); border:1px solid var(--border);
+      border-radius:var(--radius); padding:1.2rem 1rem; min-width:100px;
+    }
+    .pod-block.gold   { border-color:#ffd700; box-shadow:0 0 20px rgba(255,215,0,0.2); transform:translateY(-12px); }
+    .pod-block.silver { border-color:#c0c0c0; }
+    .pod-block.bronze { border-color:#cd7f32; }
+    .pod-medal { font-size:1.8rem; display:block; }
+    .pod-name  { font-weight:700; color:#fff; font-size:0.85rem; margin-top:6px; }
+    .pod-game  { color:var(--muted); font-size:0.75rem; }
+    .pod-score { font-family:var(--font-px); font-size:0.9rem; color:var(--neon); margin-top:4px; display:block; }
+
+    #emptyMsg { text-align:center; padding:2.5rem; color:var(--muted); font-size:0.88rem; }
+  </style>
+</head>
+<body>
+
+<!-- NAVBAR -->
+<nav class="navbar navbar-expand-lg navbar-dark fixed-top px-4" id="mainNav">
+  <a class="navbar-brand logo-text" href="index.html">🕹 GameZone</a>
+  <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#nav">
+    <span class="navbar-toggler-icon"></span>
+  </button>
+  <div class="collapse navbar-collapse justify-content-end" id="nav">
+    <ul class="navbar-nav gap-3">
+      <li class="nav-item"><a class="nav-link" href="index.html">Home</a></li>
+      <li class="nav-item"><a class="nav-link" href="games.html">Games</a></li>
+      <!--<a href="features.html"    class="ql-btn">⚡ Features</a>-->
+      <li class="nav-item"><a class="nav-link active" href="leaderboard.html">Scores</a></li>
+      <li class="nav-item"><a class="nav-link" href="about.html">About</a></li>
+      <li class="nav-item"><a class="nav-link" href="contact.html">Contact</a></li>
+    </ul>
+  </div>
+</nav>
+
+<!-- PAGE HERO -->
+<div class="page-hero">
+  <h1>🏆 <span class="accent">Leaderboard</span></h1>
+  <p>Top scores saved in your browser — play the games to fill this up!</p>
+</div>
+
+<section class="section-pad">
+  <div class="container">
+
+    <!-- Podium -->
+    <div id="podium" class="podium"></div>
+
+    <!-- Filter tabs -->
+    <div class="filter-tabs">
+      <button class="ftab active" onclick="setFilter('All')">All Games</button>
+      <button class="ftab" onclick="setFilter('Sudoku')">🔢 Sudoku</button>
+      <button class="ftab" onclick="setFilter('Dino')">🦕 Dino</button>
+      <button class="ftab" onclick="setFilter('Bird')">🐦 Bird</button>
+    </div>
+
+    <!-- Table -->
+    <div class="row justify-content-center">
+      <div class="col-lg-8">
+        <div class="lb-box" data-aos>
+          <div class="lb-head">
+            <span>Rank</span><span>Player</span><span>Game</span><span style="text-align:right;">Score</span>
+          </div>
+          <div id="lbBody"></div>
+        </div>
+
+        <!-- Controls -->
+        <div class="d-flex justify-content-between align-items-center mt-3 flex-wrap gap-2">
+          <span style="font-size:0.8rem;color:var(--muted);" id="countLabel"></span>
+          <div class="d-flex gap-2">
+            <a href="games.html" class="btn-neon" style="padding:8px 20px;font-size:0.82rem;">▶ Play a Game</a>
+            <button class="btn-outline-neon" style="padding:8px 20px;font-size:0.82rem;" onclick="clearScores()">🗑 Clear All</button>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- Per-game best -->
+    <div class="row g-3 mt-4 justify-content-center">
+      <div class="col-12 text-center"><h2 class="section-title">Personal <span class="accent">Bests</span></h2></div>
+      <div class="col-md-4" data-aos>
+        <div class="gz-card text-center">
+          <p style="font-size:2rem">🔢</p>
+          <h6 style="font-family:var(--font-px);font-size:0.65rem;color:var(--neon);">Sudoku</h6>
+          <p class="stat-best" data-game="Sudoku" style="font-family:var(--font-px);font-size:1.4rem;color:#fff;margin-top:8px;">—</p>
+        </div>
+      </div>
+      <div class="col-md-4" data-aos>
+        <div class="gz-card text-center">
+          <p style="font-size:2rem">🦕</p>
+          <h6 style="font-family:var(--font-px);font-size:0.65rem;color:var(--neon);">Dino Jump</h6>
+          <p class="stat-best" data-game="Dino" style="font-family:var(--font-px);font-size:1.4rem;color:#fff;margin-top:8px;">—</p>
+        </div>
+      </div>
+      <div class="col-md-4" data-aos>
+        <div class="gz-card text-center">
+          <p style="font-size:2rem">🐦</p>
+          <h6 style="font-family:var(--font-px);font-size:0.65rem;color:var(--neon);">Bird Flap</h6>
+          <p class="stat-best" data-game="Bird" style="font-family:var(--font-px);font-size:1.4rem;color:#fff;margin-top:8px;">—</p>
+        </div>
+      </div>
+    </div>
+
+  </div>
+</section>
+
+<!-- FOOTER -->
+<footer class="footer text-center py-4">
+  <p class="logo-text mb-1">🕹 GameZone</p>
+  <p style="color:var(--muted);font-size:0.78rem;">HTML5 · CSS3 · Bootstrap 5 · Vanilla JS | PWA Mini Project </p>
+</footer>
+
+<script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/js/bootstrap.bundle.min.js"></script>
+<script src="shared.js"></script>
+<script>
+  const medals = ["🥇","🥈","🥉"];
+  let curFilter = "All";
+
+  function setFilter(f) {
+    curFilter = f;
+    document.querySelectorAll(".ftab").forEach(t => t.classList.toggle("active", t.textContent.includes(f) || (f==="All" && t.textContent==="All Games")));
+    renderLeaderboard();
+  }
+
+  function renderLeaderboard() {
+    let scores = getScores();
+    if (curFilter !== "All") scores = scores.filter(s => s.game === curFilter);
+
+    const body = document.getElementById("lbBody");
+    const label = document.getElementById("countLabel");
+    label.textContent = scores.length + " entries";
+
+    if (!scores.length) {
+      body.innerHTML = '<div id="emptyMsg">No scores yet — <a href="games.html" style="color:var(--neon)">play a game!</a></div>';
+    } else {
+      body.innerHTML = scores.map((s, i) => `
+        <div class="lb-row">
+          <span class="lb-rank">${medals[i] || "#"+(i+1)}</span>
+          <span class="lb-player">${s.player}</span>
+          <span class="lb-game">${s.game}</span>
+          <span class="lb-score">${s.score}</span>
+        </div>`).join("");
+    }
+
+    // Podium (top 3 from all)
+    const all = getScores().slice(0, 3);
+    const podium = document.getElementById("podium");
+    const cls = ["gold","silver","bronze"];
+    podium.innerHTML = all.length ? all.map((s,i) => `
+      <div class="pod-block ${cls[i]}">
+        <span class="pod-medal">${medals[i]}</span>
+        <p class="pod-name">${s.player}</p>
+        <p class="pod-game">${s.game}</p>
+        <span class="pod-score">${s.score}</span>
+      </div>`).join("") : "";
+
+    // Personal bests
+    document.querySelectorAll(".stat-best").forEach(el => {
+      const g = el.dataset.game;
+      const best = getScores().filter(s => s.game === g)[0];
+      el.textContent = best ? best.score : "—";
+    });
+  }
+
+  renderLeaderboard();
+</script>
+</body>
+</html>
